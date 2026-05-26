@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — No Plan Route</title>
+    <meta name="description" content="Travel guides, digital nomad tips, and hidden gem discoveries in Vietnam.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <style>
+        .blog-page { padding-top: calc(var(--header-h) + 40px); padding-bottom: 100px; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 32px; }
+        .blog-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: var(--text); display: block;
+        }
+        .blog-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .blog-card__banner {
+            height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem;
+        }
+        .blog-card__body { padding: 20px; }
+        .blog-card__tag {
+            display: inline-block; padding: 4px 10px; background: var(--accent-dim); color: var(--accent);
+            border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; margin-bottom: 8px;
+        }
+        .blog-card__title { font-size: 1.2rem; font-weight: 700; color: var(--text-bright); margin-bottom: 8px; }
+        .blog-card__excerpt { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+        .blog-card__meta { font-size: 0.8rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="header__logo">🗺️ No Plan <span>Route</span></a>
+    <nav class="header__nav">
+        <a href="/map">Map</a>
+        <a href="/browse">Browse</a>
+        <a href="/ai">AI Guide</a>
+        <a href="/blog">Blog</a>
+    </nav>
+</header>
+
+<main class="blog-page container">
+    <h1>Blog</h1>
+    <p style="color: var(--text-muted); max-width: 560px;">Travel guides, digital nomad tips, and stories from the road. Practical advice based on real experience in Vietnam.</p>
+
+    <div class="blog-grid">
+        <a href="/blog/vietnam-nomad-guide" class="blog-card">
+            <div class="blog-card__banner" style="background: linear-gradient(135deg, #0d1117, #1a1028);">🇻🇳</div>
+            <div class="blog-card__body">
+                <span class="blog-card__tag">Guide</span>
+                <h2 class="blog-card__title">Vietnam Digital Nomad Guide 2026: Complete Budget & Tips</h2>
+                <p class="blog-card__excerpt">Everything you need to know about living and working remotely in Vietnam. Budget breakdowns, city comparisons, visa info, and essential tips from someone who's been there.</p>
+                <div class="blog-card__meta">May 2026 · 12 min read</div>
+            </div>
+        </a>
+
+        <a href="/blog/da-nang-cafes" class="blog-card">
+            <div class="blog-card__banner" style="background: linear-gradient(135deg, #0d1117, #1a2818);">☕</div>
+            <div class="blog-card__body">
+                <span class="blog-card__tag">Cafes</span>
+                <h2 class="blog-card__title">10 Hidden Cafes in Da Nang with Blazing Fast Wifi</h2>
+                <p class="blog-card__excerpt">Forget the Instagram cafes. These are the real work-friendly spots in Da Nang — fast wifi, power outlets, great coffee, and zero crowds.</p>
+                <div class="blog-card__meta">May 2026 · 8 min read</div>
+            </div>
+        </a>
+
+        <a href="/blog/decentralized-travel" class="blog-card">
+            <div class="blog-card__banner" style="background: linear-gradient(135deg, #0d1117, #281a10);">🌐</div>
+            <div class="blog-card__body">
+                <span class="blog-card__tag">Tech</span>
+                <h2 class="blog-card__title">Why I Ditched Google Maps for This Decentralized Travel App</h2>
+                <p class="blog-card__excerpt">How blockchain-based travel guides are changing the game. No ads, no algorithm, no sponsored content — just real places recommended by real travelers.</p>
+                <div class="blog-card__meta">May 2026 · 6 min read</div>
+            </div>
+        </a>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="/map" class="bottom-nav__item"><span class="bottom-nav__icon">🗺️</span>Map</a>
+    <a href="/browse" class="bottom-nav__item"><span class="bottom-nav__icon">📍</span>Browse</a>
+    <a href="/ai" class="bottom-nav__item"><span class="bottom-nav__icon">🤖</span>AI Guide</a>
+    <a href="/" class="bottom-nav__item"><span class="bottom-nav__icon">ℹ️</span>About</a>
+</nav>
+
+</body>
+</html>

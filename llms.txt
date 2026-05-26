@@ -1,0 +1,56 @@
+# No Plan Route — Vietnam Travel Map
+
+> Decentralized travel guide for digital nomads & backpackers in Vietnam. 200+ verified hidden gems across 14 cities. Off the tourist path.
+
+## About
+
+No Plan Route is a curated travel map for independent travelers and digital nomads visiting Vietnam. Every place is personally tested — real prices, real tips, zero filler.
+
+- Website: https://no-plan-route-vietnam.gitlawb.app
+- Type: Decentralized Web App (PWA)
+- Platform: GitLawb
+- Focus: Vietnam off-the-beaten-path travel
+- Target: Digital nomads, backpackers, real travelers
+
+## Features
+
+- Interactive dark-themed map with 200+ curated places
+- 14 city guides: Hanoi, HCMC, Da Nang, Hoi An, Hue, Nha Trang, Dalat, Quy Nhon, Phu Quoc, Can Tho, Ha Long, Sapa, Mui Ne, Cat Ba
+- Category filters: Beaches, Cafes, Accommodation, Food, Workspaces
+- Local AI assistant for personalized travel advice
+- Transparent pricing in EUR (no tourist markup)
+- Offline support via Service Worker (PWA)
+- Geolocation and "near me" features
+- Bookmarks and place sharing
+
+## Cities
+
+- Hanoi: Old Quarter cafes, street food, coworking spaces
+- Ho Chi Minh City: District 1 nightlife, Binh Thanh local scene
+- Da Nang: My Khe beach, Marble Mountains, digital nomad hub
+- Hoi An: Ancient town, lantern streets, tailor shops
+- Hue: Imperial Citadel, perfume river, royal cuisine
+- Nha Trang: Beach resorts, island hopping, mud baths
+- Dalat: Mountain town, coffee farms, cool climate
+- Quy Nhon: Hidden beaches, fishing villages, zero crowds
+- Phu Quoc: Island paradise, fish sauce, sunset beaches
+- Can Tho: Mekong Delta, floating markets, rice paddies
+- Ha Long Bay: Karst limestone, boat cruises, caves
+- Sapa: Rice terraces, ethnic minorities, trekking
+- Mui Ne: Sand dunes, kitesurfing, fishing village
+- Cat Ba: Lan Ha Bay, rock climbing, jungle trekking
+
+## Categories
+
+- 🏖️ Beaches — Hidden beaches, fishing village shores, island spots
+- ☕ Cafes — Work-friendly cafes with fast wifi
+- 🏠 Accommodation — Budget stays, hostels, homestays
+- 🍜 Food — Street food, local restaurants, night markets
+- 💻 Workspaces — Coworking spaces, nomad-friendly spots
+- 🏛️ Culture — Temples, museums, historical sites
+- 🌿 Nature — Mountains, waterfalls, national parks
+
+## Contact
+
+- Platform: GitLawb (decentralized)
+- Blog: /blog/

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>No Plan Route — Interactive Vietnam Travel Map</title>
+    <meta name="description" content="Explore 200+ verified hidden gems across Vietnam on an interactive dark-themed map. Beaches, cafes, food, workspaces, culture, nature.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/map.css">
+</head>
+<body>
+
+<!-- Map Container -->
+<div class="map-container">
+    <div id="map"></div>
+</div>
+
+<!-- Filter Bar -->
+<div class="map-filters">
+    <input type="text" class="map-search" id="mapSearch" placeholder="Search places..." autocomplete="off">
+    <select class="map-city-select" id="citySelect">
+        <option value="all">All Cities</option>
+    </select>
+</div>
+
+<!-- Category Chips -->
+<div class="map-chips" id="categoryChips"></div>
+
+<!-- Geolocation Button -->
+<button class="map-locate-btn" id="locateBtn" title="My location">📍</button>
+
+<!-- Place Detail Sheet -->
+<div class="place-sheet" id="placeSheet">
+    <div class="place-sheet__handle"></div>
+    <button class="place-sheet__close" id="sheetClose">&times;</button>
+    <div class="place-sheet__header">
+        <div class="place-sheet__emoji" id="sheetEmoji"></div>
+        <div class="place-sheet__info">
+            <div class="place-sheet__title" id="sheetTitle"></div>
+            <div class="place-sheet__location" id="sheetLocation"></div>
+        </div>
+    </div>
+    <div class="place-sheet__desc" id="sheetDesc"></div>
+    <div class="place-sheet__meta">
+        <span class="place-sheet__tag" id="sheetRating"></span>
+        <span class="place-sheet__tag" id="sheetPrice"></span>
+        <span class="place-sheet__tag" id="sheetCategory"></span>
+    </div>
+    <div class="place-sheet__tip" id="sheetTip"></div>
+    <div class="place-sheet__actions">
+        <button class="btn btn--primary btn--sm" id="sheetBookmark">Save</button>
+        <button class="btn btn--outline btn--sm" id="sheetShare">Share</button>
+    </div>
+</div>
+
+<!-- Greeting -->
+<div class="greeting-overlay" id="greeting">
+    <span id="greetingText"></span>
+    <button class="greeting-overlay__close" id="greetingClose">&times;</button>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+    <a href="/map" class="bottom-nav__item active">
+        <span class="bottom-nav__icon">🗺️</span>
+        Map
+    </a>
+    <a href="/browse" class="bottom-nav__item">
+        <span class="bottom-nav__icon">📍</span>
+        Browse
+    </a>
+    <a href="/ai" class="bottom-nav__item">
+        <span class="bottom-nav__icon">🤖</span>
+        AI Guide
+    </a>
+    <a href="/" class="bottom-nav__item">
+        <span class="bottom-nav__icon">ℹ️</span>
+        About
+    </a>
+</nav>
+
+<!-- Floating CTA -->
+<a href="/browse" class="fab">📍 Browse Places</a>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/js/places.js"></script>
+<script src="/assets/js/map.js"></script>
+<script src="/assets/js/app.js"></script>
+
+</body>
+</html>

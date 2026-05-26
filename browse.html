@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Places — No Plan Route</title>
+    <meta name="description" content="Browse 200+ verified hidden gems across 14 Vietnamese cities. Filter by category, city, rating.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <style>
+        .browse-header { padding-top: calc(var(--header-h) + 20px); }
+        .browse-filters { padding: 16px 0; }
+        .filter-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .filter-select {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-full);
+            padding: 10px 16px; color: var(--text); font-size: 0.85rem; font-family: var(--font); cursor: pointer; outline: none;
+        }
+        .filter-select:focus { border-color: var(--accent); }
+        .place-list { display: flex; flex-direction: column; gap: 12px; padding-bottom: 100px; }
+        .results-count { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px; }
+        .city-section { padding: 40px 0; }
+        .city-section__header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .city-section__emoji { font-size: 2rem; }
+        .city-section__name { font-size: 1.5rem; font-weight: 700; color: var(--text-bright); }
+        .city-section__count { color: var(--text-muted); font-size: 0.85rem; }
+        .city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-bottom: 100px; }
+        .city-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+            text-decoration: none; color: var(--text); transition: all 0.3s ease; cursor: pointer;
+        }
+        .city-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .city-card__emoji { font-size: 2rem; margin-bottom: 8px; }
+        .city-card__name { font-size: 1.1rem; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+        .city-card__region { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+        .city-card__meta { display: flex; gap: 12px; font-size: 0.8rem; color: var(--text-muted); }
+        .view-toggle { display: flex; gap: 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+        .view-toggle__btn {
+            padding: 8px 12px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem;
+            font-family: var(--font); transition: all var(--transition);
+        }
+        .view-toggle__btn.active { background: var(--accent-dim); color: var(--accent); }
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .empty-state__icon { font-size: 3rem; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="header__logo">🗺️ No Plan <span>Route</span></a>
+    <nav class="header__nav">
+        <a href="/map">Map</a>
+        <a href="/browse">Browse</a>
+        <a href="/ai">AI Guide</a>
+        <a href="/blog">Blog</a>
+    </nav>
+</header>
+
+<main class="container browse-header">
+    <h1>Browse Places</h1>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">200+ verified hidden gems across Vietnam. Filter, sort, explore.</p>
+
+    <div class="browse-filters">
+        <div class="filter-row">
+            <select class="filter-select" id="filterCity">
+                <option value="all">All Cities</option>
+            </select>
+            <select class="filter-select" id="filterCategory">
+                <option value="all">All Categories</option>
+            </select>
+            <select class="filter-select" id="filterSort">
+                <option value="rating">Sort by Rating</option>
+                <option value="name">Sort by Name</option>
+                <option value="city">Sort by City</option>
+            </select>
+            <div class="view-toggle">
+                <button class="view-toggle__btn active" data-view="cities" title="City view">🏙️</button>
+                <button class="view-toggle__btn" data-view="places" title="Place list">📍</button>
+            </div>
+        </div>
+        <input type="text" class="map-search" id="browseSearch" placeholder="Search places..." autocomplete="off" style="width: 100%; max-width: 400px;">
+    </div>
+
+    <div class="results-count" id="resultsCount"></div>
+
+    <!-- City Grid View -->
+    <div id="cityView"></div>
+
+    <!-- Place List View -->
+    <div class="place-list" id="placeView" style="display: none;"></div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="/map" class="bottom-nav__item"><span class="bottom-nav__icon">🗺️</span>Map</a>
+    <a href="/browse" class="bottom-nav__item active"><span class="bottom-nav__icon">📍</span>Browse</a>
+    <a href="/ai" class="bottom-nav__item"><span class="bottom-nav__icon">🤖</span>AI Guide</a>
+    <a href="/" class="bottom-nav__item"><span class="bottom-nav__icon">ℹ️</span>About</a>
+</nav>
+
+<a href="/map" class="fab">🗺️ Open Map</a>
+
+<script src="/assets/js/places.js"></script>
+<script>
+(function() {
+    'use strict';
+
+    let currentView = 'cities';
+    let filters = { city: 'all', category: 'all', sort: 'rating', search: '' };
+
+    async function init() {
+        await PlacesData.load();
+        initFilters();
+        initViewToggle();
+        initSearch();
+        render();
+    }
+
+    function initFilters() {
+        const citySelect = document.getElementById('filterCity');
+        const catSelect = document.getElementById('filterCategory');
+        const sortSelect = document.getElementById('filterSort');
+
+        PlacesData.cities.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = `${c.emoji} ${c.name} (${c.places_count})`;
+            citySelect.appendChild(opt);
+        });
+
+        PlacesData.categories.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = `${c.emoji} ${c.name}`;
+            catSelect.appendChild(opt);
+        });
+
+        citySelect.addEventListener('change', () => { filters.city = citySelect.value; render(); });
+        catSelect.addEventListener('change', () => { filters.category = catSelect.value; render(); });
+        sortSelect.addEventListener('change', () => { filters.sort = sortSelect.value; render(); });
+    }
+
+    function initViewToggle() {
+        document.querySelectorAll('.view-toggle__btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentView = btn.dataset.view;
+                document.querySelectorAll('.view-toggle__btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                render();
+            });
+        });
+    }
+
+    function initSearch() {
+        const input = document.getElementById('browseSearch');
+        let timer;
+        input.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => { filters.search = input.value.trim(); render(); }, 200);
+        });
+    }
+
+    function render() {
+        if (currentView === 'cities') {
+            renderCities();
+        } else {
+            renderPlaces();
+        }
+    }
+
+    function renderCities() {
+        const container = document.getElementById('cityView');
+        const placeView = document.getElementById('placeView');
+        container.style.display = 'grid';
+        placeView.style.display = 'none';
+        container.className = 'city-grid';
+
+        const cities = filters.city !== 'all'
+            ? PlacesData.cities.filter(c => c.id === filters.city)
+            : PlacesData.cities;
+
+        container.innerHTML = cities.map(city => {
+            const placeCount = PlacesData.getPlacesByCity(city.id).length;
+            return `
+                <a href="/map?city=${city.id}" class="city-card" style="text-decoration:none;">
+                    <div class="city-card__emoji">${city.emoji}</div>
+                    <div class="city-card__name">${city.name}</div>
+                    <div class="city-card__region">${city.region} · ${city.vibe}</div>
+                    <div class="city-card__meta">
+                        <span>📍 ${placeCount} places</span>
+                        <span>📶 ${city.wifi_speed}</span>
+                        <span>⭐ ${city.nomad_score}/10</span>
+                    </div>
+                </a>
+            `;
+        }).join('');
+
+        document.getElementById('resultsCount').textContent = `${cities.length} cities`;
+    }
+
+    function renderPlaces() {
+        const container = document.getElementById('placeView');
+        const cityView = document.getElementById('cityView');
+        cityView.style.display = 'none';
+        container.style.display = 'flex';
+
+        let places = PlacesData.filter(filters);
+
+        // Sort
+        if (filters.sort === 'rating') places.sort((a, b) => b.rating - a.rating);
+        else if (filters.sort === 'name') places.sort((a, b) => a.name.localeCompare(b.name));
+        else if (filters.sort === 'city') places.sort((a, b) => a.city.localeCompare(b.city));
+
+        if (places.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state__icon">🔍</div>
+                    <p>No places found. Try different filters.</p>
+                </div>
+            `;
+        } else {
+            container.innerHTML = places.map(p => {
+                const cat = PlacesData.getCategory(p.category);
+                const city = PlacesData.getCity(p.city);
+                return `
+                    <div class="place-card" onclick="window.location.href='/map?place=${p.id}'">
+                        <div class="place-card__emoji">${cat ? cat.emoji : '📍'}</div>
+                        <div class="place-card__info">
+                            <div class="place-card__title">${p.name}</div>
+                            <div class="place-card__location">${city ? city.name : p.city}, Vietnam</div>
+                            <div class="place-card__desc">${p.desc}</div>
+                            <div class="place-card__meta">
+                                <span class="place-card__rating">★ ${p.rating}</span>
+                                <span>${p.price || 'Free'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('resultsCount').textContent = `${places.length} places`;
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+</body>
+</html>
